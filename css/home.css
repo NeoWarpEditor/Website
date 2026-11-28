@@ -1787,3 +1787,354 @@
         animation: none;
     }
 }
+
+/* ==========================================================================
+   移动端版本（Android / HarmonyOS）
+   左侧"手机屏幕"窗口固定高度，长截图在其中随滚动自下而上平移（视差），
+   滑动范围有限：全程只露出截图约 2/3；右侧为版本介绍与下载入口
+   ========================================================================== */
+.home-mobile {
+    position: relative;
+    max-width: none;
+    padding: 118px 32px 132px;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.045);
+    background:
+        radial-gradient(ellipse 42% 30% at 90% 18%, rgba(255, 142, 63, 0.05), transparent),
+        radial-gradient(ellipse 46% 30% at 6% 74%, rgba(32, 104, 209, 0.07), transparent),
+        #080b11;
+}
+
+.home-mobile-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(44px, 6vw, 92px);
+    align-items: center;
+}
+
+/* —— 手机屏幕视觉 —— */
+.home-mobile-visual {
+    position: relative;
+    padding: 26px 4px;
+}
+
+.hm-phone {
+    position: relative;
+    width: min(350px, 100%);
+    margin: 0 auto;
+}
+
+.hm-phone-screen {
+    position: relative;
+    height: clamp(380px, 44vw, 480px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: clamp(26px, 4vw, 40px);
+    overflow: hidden;
+    background: #05070b;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 30px 80px rgba(0, 0, 0, 0.52),
+        0 -14px 60px rgba(46, 130, 220, 0.11),
+        0 14px 60px rgba(255, 142, 63, 0.07);
+}
+
+.hm-phone-screen img {
+    display: block;
+    width: 100%;
+    will-change: transform;
+}
+
+/* 悬浮 HUD 小卡（与首页 Hero 的 hero-hud 同款观感） */
+.hm-hud {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid rgba(120, 184, 255, 0.18);
+    border-radius: 14px;
+    background: rgba(14, 18, 26, 0.74);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+.hm-hud .hm-hud-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #6f7d92;
+    white-space: nowrap;
+}
+
+.hm-hud strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #eef2f8;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+}
+
+.hm-hud i {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #4cb1ff;
+    box-shadow: 0 0 10px rgba(76, 177, 255, 0.8);
+    animation: homeSignal 2.4s ease-in-out infinite;
+}
+
+.hm-hud-editor { top: 9%; right: -4px; }
+.hm-hud-touch { bottom: 16%; left: -8px; }
+.hm-hud-touch i { background: #ffb36f; box-shadow: 0 0 10px rgba(255, 179, 111, 0.8); }
+
+/* —— 右侧文案 —— */
+.home-mobile-copy .home-eyebrow {
+    color: #6f7d92;
+}
+
+.home-mobile-title {
+    margin: 18px 0 18px;
+    color: #f2f5fa;
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1.18;
+}
+
+.home-mobile-title span {
+    color: #808b9c;
+}
+
+.home-mobile-desc {
+    max-width: 480px;
+    color: #858fa0;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+}
+
+/* —— 平台卡片 —— */
+.hm-platforms {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 30px;
+    max-width: 480px;
+}
+
+.hm-platform {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(92, 157, 255, 0.07), transparent 40%),
+        linear-gradient(145deg, rgba(22, 27, 37, 0.94), rgba(12, 15, 22, 0.96));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hm-platform:hover {
+    transform: translateY(-3px);
+    border-color: rgba(132, 184, 239, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+
+.hm-platform-icon {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(120, 184, 255, 0.18);
+    border-radius: 13px;
+    color: #86c6ff;
+    background: linear-gradient(145deg, rgba(63, 144, 235, 0.16), rgba(63, 144, 235, 0.04));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.hm-platform-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hm-platform-icon.tone-orange {
+    border-color: rgba(255, 179, 111, 0.2);
+    color: #ffb36f;
+    background: linear-gradient(145deg, rgba(255, 142, 63, 0.15), rgba(255, 142, 63, 0.04));
+}
+
+.hm-platform-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.hm-platform-info strong {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #eef2f8;
+    letter-spacing: -0.01em;
+}
+
+.hm-platform-info small {
+    font-size: 12.5px;
+    color: #8b95a6;
+    letter-spacing: 0.01em;
+}
+
+.hm-platform-ver {
+    margin-left: auto;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #86c6ff;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+}
+
+.hm-platform-ver em {
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #ffb36f;
+    border: 1px solid rgba(255, 179, 111, 0.32);
+    border-radius: 999px;
+    padding: 2px 9px;
+}
+
+.hm-platform-arrow {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    color: #8b95a6;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease, border-color 0.3s ease;
+}
+
+.hm-platform-arrow svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hm-platform:hover .hm-platform-arrow {
+    transform: rotate(45deg);
+    color: #a8d4ff;
+    border-color: rgba(132, 184, 239, 0.4);
+}
+
+/* —— 下载页链接 —— */
+.hm-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 26px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #6f7d92;
+    letter-spacing: 0.02em;
+    transition: color 0.3s ease;
+}
+
+.hm-more svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s ease;
+}
+
+.hm-more:hover {
+    color: #a8d4ff;
+}
+
+.hm-more:hover svg {
+    transform: translateX(3px);
+}
+
+/* —— 响应式 —— */
+@media (max-width: 900px) {
+    .home-mobile {
+        padding: 88px 24px 96px;
+    }
+
+    .home-mobile-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .home-mobile-visual {
+        padding: 18px 0 4px;
+    }
+
+    .hm-phone {
+        width: min(320px, 88%);
+    }
+
+    .hm-phone-screen {
+        height: clamp(360px, 78vw, 460px);
+    }
+
+    .home-mobile-copy .home-eyebrow,
+    .home-mobile-title,
+    .home-mobile-desc {
+        text-align: center;
+    }
+
+    .home-mobile-desc {
+        margin: 0 auto;
+    }
+
+    .hm-platforms {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .hm-hud {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hm-phone-screen img {
+        transform: none !important;
+    }
+
+    .hm-hud i {
+        animation: none;
+    }
+}

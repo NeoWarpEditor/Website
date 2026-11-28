@@ -7,7 +7,7 @@
     <meta name="description" content="NeoWarp 是基于 TurboWarp Desktop 二次开发的全功能 Scratch 编辑器，内置 AI 编程助手、NeoWarp SOLO、多人协作、手机编程与全套效率工具。">
     <link rel="icon" type="image/png" href="assets/Logo.png">
     <link rel="stylesheet" href="css/style.css?v=20261025b">
-    <link rel="stylesheet" href="css/home.css?v=20261025">
+    <link rel="stylesheet" href="css/home.css?v=20261129">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -356,6 +356,45 @@
         </div>
     </section>
 
+    <!-- 移动端版本：Android / HarmonyOS -->
+    <section id="mobile" class="home-mobile">
+        <div class="home-mobile-inner">
+            <div class="home-mobile-visual">
+                <div class="hm-phone">
+                    <div class="hm-phone-screen" id="mobileScreen">
+                        <img src="assets/android-screenshot.png" alt="NeoWarp for Android 编辑器界面截图" loading="lazy" decoding="async">
+                    </div>
+                </div>
+                <div class="hm-hud hm-hud-editor" aria-hidden="true"><i></i><span class="hm-hud-label">MOBILE EDITOR</span><strong>完整编辑器</strong></div>
+                <div class="hm-hud hm-hud-touch" aria-hidden="true"><i></i><span class="hm-hud-label">TOUCH FIRST</span><strong>触屏优先</strong></div>
+            </div>
+            <div class="home-mobile-copy" data-animate>
+                <div class="home-eyebrow"><span class="home-live-dot"></span>POCKET EDITION</div>
+                <h2 class="home-mobile-title">把创作，<br><span>装进口袋。</span></h2>
+                <p class="home-mobile-desc">NeoWarp 正在登上移动端：完整编辑器、AI 助手与舞台原样保留，手机上也能接着做项目。Android 与 HarmonyOS 版本目前均处于预发布测试阶段，欢迎通过 Issues 反馈问题。</p>
+                <div class="hm-platforms">
+                    <a class="hm-platform" href="https://github.com/NeoWarpEditor/NeoWarp-for-Android/releases" target="_blank" rel="noopener" aria-label="前往 NeoWarp for Android Releases 页面">
+                        <span class="hm-platform-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M7.5 10a4.5 4.5 0 0 1 9 0v3.5a1.5 1.5 0 0 1-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5V10Z"/><path d="m9.2 5.4-1-1.6M14.8 5.4l1-1.6M3.5 11h4M16.5 11h4M8 18.5V20M12 15v3M16 18.5V20"/><path d="M5 10h14"/></svg>
+                        </span>
+                        <span class="hm-platform-info"><strong>Android</strong><small>APK 直装 · Capacitor 工程</small></span>
+                        <span class="hm-platform-ver">v0.0.6<em>预发布</em></span>
+                        <span class="hm-platform-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H9.5M17 7v7.5"/></svg></span>
+                    </a>
+                    <a class="hm-platform" href="https://github.com/NeoWarpEditor/NeoWarp-for-HarmonyOS/releases" target="_blank" rel="noopener" aria-label="前往 NeoWarp for HarmonyOS Releases 页面">
+                        <span class="hm-platform-icon tone-orange" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="1.4"/><circle cx="19.2" cy="12" r="1.7"/><circle cx="5.6" cy="16.8" r="1.7"/></svg>
+                        </span>
+                        <span class="hm-platform-info"><strong>HarmonyOS</strong><small>HAP 安装包 · ArkTS + ArkWeb</small></span>
+                        <span class="hm-platform-ver">v0.0.2<em>预发布</em></span>
+                        <span class="hm-platform-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H9.5M17 7v7.5"/></svg></span>
+                    </a>
+                </div>
+                <a class="hm-more" href="download.html">查看下载页<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+        </div>
+    </section>
+
     <!-- CTA -->
     <section class="home-cta" data-animate>
         <div class="home-cta-panel">
@@ -396,6 +435,7 @@
     <script type="module" src="js/nav.js"></script>
     <script type="module" src="js/main.js"></script>
     <script type="module" src="js/home.js"></script>
+    <script type="module" src="js/mobile-showcase.js"></script>
     <script type="module" src="js/solo-demo.js"></script>
     <script type="module" src="js/todo-demo.js"></script>
 </body>

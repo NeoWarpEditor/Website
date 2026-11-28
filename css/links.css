@@ -1,0 +1,170 @@
+/* ==========================================================================
+   友情链接页专属视觉
+   沿用全站设计变量（style.css）：
+   深色卡片 / 圆角 / hover 上浮 + 品牌色描边，与 Wiki、首页卡片风格一致
+   导航栏与页脚样式不在此文件覆盖，保持全站一致
+   ========================================================================== */
+
+.friends-section {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px var(--spacing-xxl);
+}
+
+.friends-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+/* 友链卡片：图标 + 名称 + 域名 + 外链箭头 */
+.friend-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.375rem 1.5rem;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.friend-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(10, 132, 255, 0.5);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.friend-avatar {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.friend-avatar svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.friend-card:hover .friend-avatar {
+    transform: scale(1.08);
+}
+
+/* 品牌色（取自 Logo：橙 / 蓝） */
+.friend-avatar.tone-blue {
+    background: rgba(10, 132, 255, 0.14);
+    border: 1px solid rgba(10, 132, 255, 0.3);
+    color: #409cff;
+}
+
+.friend-avatar.tone-orange {
+    background: rgba(255, 159, 10, 0.14);
+    border: 1px solid rgba(255, 159, 10, 0.3);
+    color: #ffb340;
+}
+
+.friend-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.friend-name {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+}
+
+.friend-url {
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    word-break: break-all;
+}
+
+.friend-card:hover .friend-url {
+    color: var(--color-text);
+    transition: color 0.3s ease;
+}
+
+/* 外链箭头：圆形描边，hover 旋转（与下载页 dl-row-arrow 同款观感） */
+.friend-arrow {
+    flex: 0 0 auto;
+    margin-left: auto;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    color: var(--color-text-secondary);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.35s ease,
+                background 0.35s ease,
+                color 0.35s ease;
+}
+
+.friend-arrow svg {
+    width: 15px;
+    height: 15px;
+}
+
+.friend-card:hover .friend-arrow {
+    transform: rotate(45deg);
+    border-color: rgba(10, 132, 255, 0.6);
+    background: rgba(10, 132, 255, 0.12);
+    color: #409cff;
+}
+
+/* 申请友链提示条 */
+.friends-section .wiki-callout {
+    margin-top: var(--spacing-lg);
+    margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   响应式
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+    .friends-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .friend-card {
+        padding: 1.125rem 1.25rem;
+    }
+
+    .friend-avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+    }
+
+    .friend-avatar svg {
+        width: 21px;
+        height: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .friend-card,
+    .friend-avatar,
+    .friend-arrow {
+        transition-duration: 0.01ms;
+    }
+}

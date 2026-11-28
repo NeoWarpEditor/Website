@@ -580,3 +580,37 @@
         animation: none;
     }
 }
+
+/* --------------------------------------------------------------------------
+   Windows 行内嵌下载链接（GitHub 文件 + 国内网盘镜像）
+   -------------------------------------------------------------------------- */
+
+a.dl-file {
+    color: inherit;
+}
+
+a.dl-file .dl-file-name {
+    transition: color 0.35s ease;
+}
+
+a.dl-file:hover .dl-file-name,
+a.dl-file:focus-visible .dl-file-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(255, 255, 255, 0.4);
+}
+
+.dl-row:hover a.dl-file:hover .dl-file-name {
+    text-decoration-color: rgba(0, 0, 0, 0.5);
+}
+
+/* 网盘标签：品牌橙 */
+.dl-file-tag.tag-netdisk {
+    color: #ffb340;
+    border-color: rgba(255, 159, 10, 0.45);
+}
+
+.dl-row:hover .dl-file-tag.tag-netdisk {
+    border-color: rgba(0, 0, 0, 0.35);
+    color: rgba(0, 0, 0, 0.72);
+}

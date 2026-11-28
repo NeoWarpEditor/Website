@@ -7,7 +7,7 @@
     <meta name="description" content="下载 NeoWarp —— 支持 Windows、macOS、Linux、HarmonyOS 与 Android 的全功能 Scratch 编辑器。">
     <link rel="icon" type="image/png" href="assets/Logo.png">
     <link rel="stylesheet" href="css/style.css?v=20261031b">
-    <link rel="stylesheet" href="css/download.css?v=20261031b">
+    <link rel="stylesheet" href="css/download.css?v=20261129">
 </head>
 <body class="download-page">
     <nav class="nav">
@@ -70,19 +70,28 @@
             </header>
 
             <div class="dl-rows">
-                <a class="dl-row" data-platform="windows" data-animate href="https://github.com/Shiyuan-318/NeoWarp/releases" target="_blank" rel="noopener" aria-label="前往 GitHub Releases 页面下载 Windows 版">
+                <div class="dl-row" data-platform="windows" data-animate>
                     <span class="dl-row-index">01</span>
                     <span class="dl-row-main">
                         <span class="dl-row-title">Windows<span class="dl-badge" data-current hidden>当前系统</span></span>
                         <span class="dl-row-sub">Windows 10 / 11 · x64</span>
-                        <span class="dl-row-note">安装版支持关联 .sb3 / .np1 文件；便携版解压即用，适合免安装场景</span>
+                        <span class="dl-row-note">安装版支持关联 .sb3 / .np1 文件；便携版解压即用，适合免安装场景。安装包于 GitHub Releases 发布，国内网络可选用下方网盘镜像</span>
                     </span>
                     <span class="dl-row-files">
-                        <span class="dl-file"><span class="dl-file-name">NeoWarp-Setup-x.y.z-x64.exe</span><span class="dl-file-tag">安装版</span></span>
-                        <span class="dl-file"><span class="dl-file-name">NeoWarp Portable x.y.z x64.exe</span><span class="dl-file-tag">便携版</span></span>
+                        <a class="dl-file" href="https://github.com/Shiyuan-318/NeoWarp/releases" target="_blank" rel="noopener" aria-label="前往 GitHub Releases 下载 Windows 安装版">
+                            <span class="dl-file-name">NeoWarp-Setup-x.y.z-x64.exe</span><span class="dl-file-tag">安装版</span>
+                        </a>
+                        <a class="dl-file" href="https://github.com/Shiyuan-318/NeoWarp/releases" target="_blank" rel="noopener" aria-label="前往 GitHub Releases 下载 Windows 便携版">
+                            <span class="dl-file-name">NeoWarp Portable x.y.z x64.exe</span><span class="dl-file-tag">便携版</span>
+                        </a>
+                        <a class="dl-file" href="https://www.alipan.com/s/UpDa7T8zLjk" target="_blank" rel="noopener" aria-label="通过阿里云盘网盘下载 Windows 版安装包">
+                            <span class="dl-file-name">国内网盘下载 · 阿里云盘</span><span class="dl-file-tag tag-netdisk">网盘</span>
+                        </a>
                     </span>
-                    <span class="dl-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H9.5M17 7v7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
-                </a>
+                    <a class="dl-row-arrow" href="https://github.com/Shiyuan-318/NeoWarp/releases" target="_blank" rel="noopener" aria-label="前往 GitHub Releases 下载 Windows 版">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9.5M17 7v7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                    </a>
+                </div>
 
                 <a class="dl-row" data-platform="macos" data-animate href="https://github.com/Shiyuan-318/NeoWarp/releases" target="_blank" rel="noopener" aria-label="前往 GitHub Releases 页面下载 macOS 版">
                     <span class="dl-row-index">02</span>
@@ -199,6 +208,6 @@
 
     <script type="module" src="js/nav.js?v=20261031b"></script>
     <script type="module" src="js/main.js?v=20261031b"></script>
-    <script type="module" src="js/download.js?v=20261120a"></script>
+    <script type="module" src="js/download.js?v=20261129"></script>
 </body>
 </html>
